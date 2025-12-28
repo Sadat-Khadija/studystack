@@ -1,0 +1,66 @@
+<%- include('../partials/head', { title: 'Edit Assignment' }) %>
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">Edit Assignment</h1>
+  <p class="text-muted small mb-0">Update details for this assignment.</p>
+</div>
+
+<form
+  method="POST"
+  action="/assignments/<%= assignment._id %>?_method=PUT"
+  class="card shadow-sm border-0"
+>
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Title</label>
+      <input
+        type="text"
+        name="title"
+        class="form-control"
+        value="<%= assignment.title %>"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Subject</label>
+      <select class="form-select" name="subject" required>
+        <% subjects.forEach((subject) => { %>
+          <option
+            value="<%= subject._id %>"
+            <%= assignment.subject.toString() === subject._id.toString() ? "selected" : "" %>
+          >
+            <%= subject.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Due date</label>
+        <input
+          type="date"
+          name="dueDate"
+          class="form-control"
+          value="<%= assignment.dueDate ? assignment.dueDate.toISOString().split('T')[0] : '' %>"
+        />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Status</label>
+        <select class="form-select" name="status">
+          <option value="todo" <%= assignment.status === "todo" ? "selected" : "" %>>Todo</option>
+          <option value="doing" <%= assignment.status === "doing" ? "selected" : "" %>>Doing</option>
+          <option value="done" <%= assignment.status === "done" ? "selected" : "" %>>Done</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <a class="btn btn-outline-secondary" href="/assignments">Cancel</a>
+      <button class="btn btn-primary" type="submit">Save Changes</button>
+    </div>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

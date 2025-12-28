@@ -1,0 +1,19 @@
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.card {
+  border: none;
+}
+
+.card-title {
+  margin-bottom: 0.25rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.02em;
+}
+
+.badge {
+  text-transform: capitalize;
+}

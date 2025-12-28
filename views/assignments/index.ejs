@@ -1,0 +1,85 @@
+<%- include('../partials/head', { title: 'Assignments' }) %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Assignments</h1>
+    <p class="text-muted small mb-0">
+      <%= assignments.length %> <%= assignments.length === 1 ? "item" : "items" %> showing
+    </p>
+  </div>
+  <a class="btn btn-primary" href="/assignments/new">New Assignment</a>
+</div>
+
+<form class="row g-2 align-items-end mb-4" method="GET" action="/assignments">
+  <div class="col-md-4">
+    <label class="form-label fw-semibold">Filter by subject</label>
+    <select class="form-select" name="subject" onchange="this.form.submit()">
+      <option value="">All subjects</option>
+      <% subjects.forEach((subject) => { %>
+        <option value="<%= subject._id %>" <%= selectedSubject === subject._id.toString() ? "selected" : "" %>>
+          <%= subject.name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-8 d-flex gap-2 justify-content-end">
+    <% if (selectedSubject) { %>
+      <a class="btn btn-outline-secondary align-self-end" href="/assignments">Clear filter</a>
+    <% } %>
+  </div>
+</form>
+
+<div class="row g-3">
+  <% if (assignments.length === 0) { %>
+    <div class="col-12">
+      <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <span>No assignments yet. Add one to get started.</span>
+        <a class="btn btn-sm btn-primary" href="/assignments/new">Add assignment</a>
+      </div>
+    </div>
+  <% } %>
+
+  <% assignments.forEach((assignment) => { 
+      const statusClass =
+        assignment.status === "done"
+          ? "text-bg-success"
+          : assignment.status === "doing"
+          ? "text-bg-info text-dark"
+          : "text-bg-secondary";
+      const dueDate = assignment.dueDate
+        ? new Date(assignment.dueDate).toLocaleDateString()
+        : "No due date";
+    %>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title fw-semibold mb-0"><%= assignment.title %></h5>
+            <span class="badge <%= statusClass %> text-capitalize"><%= assignment.status %></span>
+          </div>
+          <p class="text-muted small mb-2">
+            Subject: <%= assignment.subject ? assignment.subject.name : "N/A" %>
+          </p>
+          <p class="text-muted small mb-4">Due: <%= dueDate %></p>
+          <div class="mt-auto d-flex gap-2">
+            <a
+              class="btn btn-sm btn-outline-primary"
+              href="/assignments/<%= assignment._id %>/edit"
+            >
+              Edit
+            </a>
+            <form
+              method="POST"
+              action="/assignments/<%= assignment._id %>?_method=DELETE"
+              onsubmit="return confirm('Delete this assignment?');"
+            >
+              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('../partials/footer') %>

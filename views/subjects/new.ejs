@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title: 'New Subject' }) %>
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">New Subject</h1>
+  <p class="text-muted small mb-0">Create a subject to organize your assignments.</p>
+</div>
+
+<form method="POST" action="/subjects" class="card shadow-sm border-0">
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Name</label>
+      <input
+        type="text"
+        name="name"
+        class="form-control"
+        placeholder="e.g. Calculus, World History"
+        required
+      />
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+      <a class="btn btn-outline-secondary" href="/subjects">Cancel</a>
+      <button class="btn btn-primary" type="submit">Create Subject</button>
+    </div>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,58 @@
+<%- include('partials/head', { title: 'Home' }) %>
+
+<section class="py-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+      <p class="text-uppercase fw-semibold text-primary small mb-2">MVP ready</p>
+      <h1 class="display-5 fw-bold mb-3">Stay on top of every assignment</h1>
+      <p class="lead text-muted mb-4">
+        Create subjects, add assignments, track status, and filter by subject.
+        StudyStack keeps your to-dos clean and demo-ready.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary btn-lg" href="/subjects">Manage Subjects</a>
+        <a class="btn btn-outline-primary btn-lg" href="/assignments"
+          >View Assignments</a
+        >
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h5 class="fw-semibold mb-3">Quick start</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-start gap-2 mb-3">
+              <span class="badge text-bg-primary rounded-pill">1</span>
+              <div>
+                <p class="mb-1 fw-semibold">Create a Subject</p>
+                <p class="text-muted mb-0">
+                  Set up areas like Math, History, or any focus you need.
+                </p>
+              </div>
+            </li>
+            <li class="d-flex align-items-start gap-2 mb-3">
+              <span class="badge text-bg-primary rounded-pill">2</span>
+              <div>
+                <p class="mb-1 fw-semibold">Add Assignments</p>
+                <p class="text-muted mb-0">
+                  Capture titles, due dates, and link to a subject.
+                </p>
+              </div>
+            </li>
+            <li class="d-flex align-items-start gap-2">
+              <span class="badge text-bg-primary rounded-pill">3</span>
+              <div>
+                <p class="mb-1 fw-semibold">Filter + update status</p>
+                <p class="text-muted mb-0">
+                  Filter by subject and move items from todo to done.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
